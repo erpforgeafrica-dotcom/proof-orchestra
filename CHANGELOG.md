@@ -25,6 +25,7 @@ Professional definition review against the current OpenCode V2 skills/agents doc
 - Added `scripts/selftest.js` covering clean manifest verification, tamper detection, secret detection, and PDF/CSV byte checks.
 - `verify-install.js` now parses every JavaScript file with `node --check` and runs the evidence self-test, so a broken harness cannot ship again.
 - Validated the verifier with a negative fixture: invalid YAML, a missing permission deny, and a stale auditor count were all detected (exit 1).
+- Removed a `: ` sequence from the `ui-proof-audit` description that made it an invalid unquoted YAML scalar; `verify-install.js` now rejects `: ` and ` #` in any description.
 
 ## 1.1.0 — 2026-12-14
 

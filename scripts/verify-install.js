@@ -37,7 +37,9 @@ function checkDescription(label, fm) {
     problems.push(`${label}: description must start with a trigger ("Use when/before/during/to/as ...")`);
   }
   if (d.length > 320) problems.push(`${label}: description too long (${d.length} chars)`);
-  if (/\betc\.?\b/i.test(d)) problems.push(`${label}: description uses vague "etc."`);
+  if (/:\s/.test(d)) problems.push(`${label}: description contains ": " which is invalid in an unquoted YAML scalar`);
+  if (/\s#/.test(d)) problems.push(`${label}: description contains " #" which YAML treats as a comment`);
+  if (/\betc\.?\\b/i.test(d)) problems.push(`${label}: description uses vague "etc."`);
 }
 
 const skillDirs = fs.readdirSync(path.join(root, 'skills'), { withFileTypes: true })

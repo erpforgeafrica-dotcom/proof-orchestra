@@ -1,6 +1,6 @@
 ---
 name: UI-Proof Audit
-description: Use when a live web application must be audited, QA'd, or certified end to end — the master browser-first playbook: evidence rules, four independent auditors, PASS/FAIL/BLOCKED/NOT TESTED verdicts, and unanimous certification. Pair with goal-loop-orchestra for loop mechanics.
+description: Use when a live web application must be audited, QA'd, or certified end to end — the master browser-first playbook with evidence rules, four independent auditors, PASS/FAIL/BLOCKED/NOT TESTED verdicts, and unanimous certification. Pair with goal-loop-orchestra for loop mechanics.
 ---
 
 # UI-Proof Audit — Master Playbook
