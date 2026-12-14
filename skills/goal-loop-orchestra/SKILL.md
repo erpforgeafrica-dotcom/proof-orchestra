@@ -1,6 +1,6 @@
 ---
 name: Goal-Loop Orchestra
-description: Use when a live-system audit must be driven as a looped multi-agent orchestra — orchestrator, five control roles, and four independent auditors — until unanimous certification; also use when deciding whether work is genuinely done.
+description: Use when a live-system audit must be driven as a looped multi-agent orchestra — orchestrator, five control roles, and four independent auditors — until unanimous six-signature certification. Not for single-lane testing or one-off audits.
 ---
 
 # Goal-Loop Orchestra

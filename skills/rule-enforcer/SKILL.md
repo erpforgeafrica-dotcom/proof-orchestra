@@ -1,6 +1,6 @@
 ---
 name: Rule Enforcer
-description: Use before any deploy or certification, and whenever a finding is claimed — enforce safety rails, evidence contracts, test-data prefix, restored baseline, lint gates, and veto rules that block unsafe or unverifiable actions.
+description: Use when applying the safety checklist before a deploy or certification, or when a PASS or finding is claimed — safety rails, test-data prefix, restored baseline, lint and SHA-256 gates, and browser-evidence proof. Returns a veto that names the rule.
 ---
 
 # Rule Enforcer

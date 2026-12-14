@@ -10,7 +10,7 @@
 
 **Browser proof or it didn't happen.**
 
-ProofOrchestra is a production-tested, browser-first software testing system for OpenCode. It packages the methodology used to audit a live 170-route enterprise web application to unanimous certification: **one looped orchestra, six control roles, four independent auditors**, all producing UI evidence — not backend claims.
+ProofOrchestra is a production-tested, browser-first software testing system for OpenCode. It packages the methodology used to audit a live 170-route enterprise web application to unanimous certification: **one looped orchestra — the orchestrator, five control roles, and four independent auditors**, all producing UI evidence — not backend claims.
 
 - ✅ Browser proof for every claim (Chromium via CDP or Playwright MCP)
 - ✅ Reproduce → FIX → independently re-verify → certify loop
@@ -106,7 +106,8 @@ This writes `.opencode/skills/` and `.opencode/agents/` inside that project. Pro
 ### 2.4 Verify
 
 ```bash
-node scripts/verify-install.js          # strict frontmatter, triggers, role boundaries, consistency
+node scripts/verify-install.js          # strict frontmatter, triggers, permissions, JS syntax, consistency
+node scripts/selftest.js                 # evidence helpers: manifest, tamper detection, secret scan, byte check
 # PowerShell: $env:PROOF_INSTALL_ROOT = "$HOME\.config\opencode"
 PROOF_INSTALL_ROOT=~/.config/opencode node scripts/verify-install.js  # installed copy current, not nested
 opencode mcp list                        # MCP servers connected
@@ -138,7 +139,7 @@ If `mcp list` reports a server needs sign-in, run `/mcps`, select it, and authen
 
 | Tool | Used for |
 |---|---|
-| `subagent` | Launching the six control roles + four auditors in isolated child sessions |
+| `subagent` | Launching the five control subagents + four auditors in isolated child sessions |
 | `skill` | Loading the methodology skills on demand |
 | `shell` / `edit` / `write` / `read` | Harness execution, fix bundles, reports |
 | `webfetch` | Authoritative OpenCode docs |

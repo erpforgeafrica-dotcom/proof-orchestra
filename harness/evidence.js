@@ -7,9 +7,11 @@ const crypto = require('crypto');
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const allFiles = (dir) => {
   const out = [];
-  const walk = (d) => for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-    const p = path.join(d, e.name);
-    e.isDirectory() ? walk(p) : out.push(p);
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p); else out.push(p);
+    }
   };
   walk(dir);
   return out.sort();

@@ -1,5 +1,5 @@
 ---
-description: Use when a live-system UI audit must be orchestrated end to end — scope, six control roles, four isolated auditors, goal-loop progression, and a unanimous certification gate. Never declares done while a role is silent or dissenting.
+description: Use when a live-system UI audit must be orchestrated end to end — scope, the orchestrator plus five control roles, four isolated auditors, goal-loop progression, and a unanimous six-signature certification gate. Never declares done while a role is silent or dissenting.
 mode: primary
 permissions:
   - action: edit

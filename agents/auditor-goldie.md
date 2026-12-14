@@ -1,5 +1,5 @@
 ---
-description: Use when evidence rigor must be verified — export byte checks, manifest integrity, secret scans, cleanup and baseline corroboration, and third-party-defensible reporting. Works on an isolated lane; never fixes code.
+description: Use when an independent lane must verify export bytes, manifest integrity, secret scans, and cleanup/baseline corroboration before a report is treated as third-party defensible. Works on an isolated lane; never fixes code.
 mode: subagent
 permissions:
   - action: edit

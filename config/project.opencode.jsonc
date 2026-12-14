@@ -1,9 +1,9 @@
-# Copy to <project>/.opencode/opencode.jsonc (or <project>/opencode.jsonc).
-# Project config overrides global config, so it is safe to install both scopes.
+// Copy to <project>/.opencode/opencode.jsonc (or <project>/opencode.jsonc).
+// Project config overrides global config, so it is safe to install both scopes.
+// Project skills in .opencode/skills are auto-discovered; no skills entry is needed.
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["./skills"],
-  "plugins": [{ "package": "./plugins/ui-proof-guard", "options": { "strict": true } }],
+  "plugins": [{ "package": "<absolute-path-to-proof-orchestra>/plugins/ui-proof-guard", "options": { "strict": true } }],
   "permissions": [
     { "action": "skill", "resource": "*", "effect": "allow" }
   ]

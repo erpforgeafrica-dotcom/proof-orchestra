@@ -3,8 +3,10 @@
    boundaries, campaign consistency, and secret scan. Zero dependencies. */
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const root = path.resolve(__dirname, '..');
 const problems = [];
+const warnings = [];
 const ok = [];
 
 function frontmatter(file) {
@@ -31,8 +33,8 @@ function frontmatter(file) {
 function checkDescription(label, fm) {
   const d = fm.description || '';
   if (!d) { problems.push(`${label}: no description`); return; }
-  if (!/^Use (when|before|during|to)\b/.test(d)) {
-    problems.push(`${label}: description must start with a trigger ("Use when/before/during/to ...")`);
+  if (!/^Use (when|before|during|to|as)\b/.test(d)) {
+    problems.push(`${label}: description must start with a trigger ("Use when/before/during/to/as ...")`);
   }
   if (d.length > 320) problems.push(`${label}: description too long (${d.length} chars)`);
   if (/\betc\.?\b/i.test(d)) problems.push(`${label}: description uses vague "etc."`);
@@ -158,6 +160,39 @@ for (const f of allFiles(root)) {
   if (secretRe.test(fs.readFileSync(f, 'utf8'))) problems.push(`SECRET in ${path.relative(root, f)}`);
 }
 
+// Every JavaScript file must parse; a broken harness cannot collect proof.
+for (const f of allFiles(root)) {
+  if (!/\.js$/i.test(f)) continue;
+  try {
+    execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' });
+  } catch {
+    problems.push(`JS syntax error in ${path.relative(root, f)}`);
+  }
+}
+try {
+  execFileSync(process.execPath, [path.join(root, 'scripts', 'selftest.js')], { stdio: 'pipe' });
+} catch {
+  problems.push('evidence helper self-test failed (node scripts/selftest.js)');
+}
+
+// JSONC templates must parse; `#` is a comment in shell/YAML, not in JSONC.
+function stripJsonc(text) {
+  let out = '', inStr = false, esc = false, comment = false;
+  for (const ch of text) {
+    if (comment) { if (ch === '\n') { comment = false; out += ch; } continue; }
+    if (inStr) { out += ch; if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+    if (ch === '"') { inStr = true; out += ch; continue; }
+    if (ch === '/' && out.endsWith('/')) { out = out.slice(0, -1); comment = true; continue; }
+    out += ch;
+  }
+  return out;
+}
+for (const f of allFiles(root)) {
+  if (!/\.jsonc?$/i.test(f)) continue;
+  try { JSON.parse(stripJsonc(fs.readFileSync(f, 'utf8'))); }
+  catch (e) { problems.push(`${path.relative(root, f)}: invalid JSONC (${e.message})`); }
+}
+
 // Optional: verify an installed copy is current and not nested (PROOF_INSTALL_ROOT
 // points at the directory containing skills/ and agents/, e.g. ~/.config/opencode).
 if (process.env.PROOF_INSTALL_ROOT) {
@@ -181,13 +216,14 @@ if (process.env.PROOF_INSTALL_ROOT) {
       problems.push(`install root ${rel} is stale — reinstall required`);
     }
   }
-  // Installers do not prune removed definitions; report them so a stale
-  // installed ID cannot keep advertising itself after an upgrade.
+  // Installers do not prune removed definitions. Extra entries are warnings,
+  // not failures: the global folder is shared with unrelated user skills and
+  // agents, and this verifier only owns the ProofOrchestra set.
   const installedSkillsRoot = path.join(base, 'skills');
   if (fs.existsSync(installedSkillsRoot)) {
     for (const e of fs.readdirSync(installedSkillsRoot, { withFileTypes: true })) {
       if (e.isDirectory() && !knownSkills.has(e.name)) {
-        problems.push(`install root has removed skill ${e.name} — delete it manually`);
+        warnings.push(`install root has extra skill ${e.name} (not managed by ProofOrchestra)`);
       }
     }
   }
@@ -195,7 +231,7 @@ if (process.env.PROOF_INSTALL_ROOT) {
   if (fs.existsSync(installedAgentsRoot)) {
     for (const f of fs.readdirSync(installedAgentsRoot)) {
       if (f.endsWith('.md') && !knownAgents.has(f.replace(/\.md$/, ''))) {
-        problems.push(`install root has removed agent ${f} — delete it manually`);
+        warnings.push(`install root has extra agent ${f} (not managed by ProofOrchestra)`);
       }
     }
   }
@@ -203,5 +239,6 @@ if (process.env.PROOF_INSTALL_ROOT) {
 }
 
 console.log(`OK: ${ok.length} definitions (${skillDirs.length} skills, ${agentFiles.length} agents)`);
+if (warnings.length) console.error('WARNINGS:\n' + warnings.join('\n'));
 if (problems.length) { console.error('PROBLEMS:\n' + problems.join('\n')); process.exit(1); }
 console.log('Verification passed: strict frontmatter, trigger descriptions, role boundaries, and campaign consistency.');

@@ -19,6 +19,13 @@ Professional definition review against the current OpenCode V2 skills/agents doc
 - Playwright MCP setup now documents one isolated server per auditor lane; Goldie and Nova name their lane servers.
 - Clarified that prompt text cannot select a subagent model; the Claude review lane now states this explicitly.
 
+### Verification audit
+
+- Fixed a syntax error in `harness/evidence.js` (`for` used as an arrow-function body) that prevented manifest, tamper, secret-scan, and byte-check helpers from loading.
+- Added `scripts/selftest.js` covering clean manifest verification, tamper detection, secret detection, and PDF/CSV byte checks.
+- `verify-install.js` now parses every JavaScript file with `node --check` and runs the evidence self-test, so a broken harness cannot ship again.
+- Validated the verifier with a negative fixture: invalid YAML, a missing permission deny, and a stale auditor count were all detected (exit 1).
+
 ## 1.1.0 — 2026-12-14
 
 Added **Mission Control**, a unique local UI for the campaign state: Certification Door (unanimity seal), live role graph, wave verdict heatmap, Proof Wall (in-browser SHA-256 re-verification of evidence against manifests), security-proof panel, FIX timeline, and cleanup/baseline view.

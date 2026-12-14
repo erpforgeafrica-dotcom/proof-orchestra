@@ -1,6 +1,6 @@
 ---
 name: Claude Skill Optimizer
-description: Use when OpenCode skills and agents need a Claude-reviewed quality pass — V2 frontmatter, description triggers, permission collisions, evidence gates, portability, and versioning. Use during skill-pack development, not during a live audit.
+description: Use when OpenCode skills and agents need an independent reviewer-model quality pass — V2 frontmatter, description triggers, permission collisions, evidence gates, portability, and versioning. Use during skill-pack development, not during a live audit.
 ---
 
 # Claude Skill Optimizer
