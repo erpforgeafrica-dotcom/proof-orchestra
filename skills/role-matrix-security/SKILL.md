@@ -1,6 +1,6 @@
 ---
 name: Role Matrix Security
-description: Test authorization boundaries — role ladders, direct-URL denial, stale CSRF tokens, session/logout behaviour, injection-shaped input, and clean error surfaces. Use for security-oriented and cross-cutting audit cases.
+description: Use when testing authorization boundaries and error surfaces — role ladders, direct-URL denial, GET-vs-POST gates, stale CSRF tokens, session/logout behavior, injection-shaped input, and clean 404s.
 ---
 
 # Role Matrix Security

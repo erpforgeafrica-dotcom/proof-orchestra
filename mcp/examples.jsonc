@@ -1,16 +1,16 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "//": "Examples only. Install with `opencode mcp add <name> --global --url <url>` so unrelated config is preserved.",
+  // Examples only. Install with `opencode mcp add <name> --global --url <url>` (remote)
+  // or `opencode mcp add <name> --global -- <command>` (local) so unrelated config is preserved.
   "mcp": {
     "servers": {
       "playwright": {
-        "type": "remote",
-        "url": "https://mcp.playwright.dev/mcp"
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@latest"] // Official local stdio server. For isolated lanes add --isolated or a distinct --user-data-dir.
       },
       "craft-anything": {
         "type": "remote",
-        "url": "https://mcp.craft-anything.example/mcp",
-        "//": "Replace with your endpoint; authenticate interactively via /mcps, never with an inline token."
+        "url": "https://mcp.craft-anything.example/mcp" // Replace with your endpoint; authenticate interactively via /mcps, never with an inline token.
       },
       "audit-db-local": {
         "type": "local",

@@ -1,10 +1,6 @@
 ---
-description: Use before any deploy or certification, and whenever a finding is claimed. Rule enforcer guards safety, evidence, prefix/baseline, and lint-gated deploys with veto power.
+description: Use before any deploy or certification, and whenever a finding is claimed — vetoes unsafe side effects, unprefixed test data, missing lint gates or hashes, unproven PASS claims, and certification with a silent auditor.
 mode: subagent
-skills:
-  - rule-enforcer
-  - defect-lifecycle
-  - test-data-discipline
 permissions:
   - action: edit
     resource: "*"
@@ -12,6 +8,9 @@ permissions:
   - action: edit
     resource: "audit/**"
     effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
   - action: subagent
     resource: "*"
     effect: deny

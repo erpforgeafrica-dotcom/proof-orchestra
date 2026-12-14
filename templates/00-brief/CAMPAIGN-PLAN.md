@@ -13,7 +13,7 @@
 | Solo | auditor-solo | $AUDIT_CDP_A | ./solo/ |
 | Wiz | auditor-wiz | $AUDIT_CDP_B | ./wiz/ |
 | Goldie | auditor-goldie | $AUDIT_CDP_C | ./goldie/ |
-| Nova | auditor-nova | (own) | ./nova/ |
+| Nova | auditor-nova | $AUDIT_CDP_D | ./nova/ |
 | Chief | chief-auditor | — | ./chief/ |
 | Monitor | project-monitor | — | ./monitor/ |
 | Coordinator | coordinator-manager | — | ./00-brief/ |
@@ -37,7 +37,7 @@ Core table counts: __________________________________
 
 ## Exit criteria
 - [ ] Every case has PASS / FAIL / BLOCKED / NOT TESTED with browser evidence
-- [ ] Every FAIL fixed + re-verified by three fresh auditors, or adjudicated with evidence
+- [ ] Every FAIL fixed + re-verified by four fresh auditors, or adjudicated with evidence
 - [ ] Full-route sweep: zero HTTP/console/exception/bad-request flags
 - [ ] Prefix residue zero across all tables; baseline restored
-- [ ] Four signatures present
+- [ ] Six signatures present (orchestrator, chief, four auditors)

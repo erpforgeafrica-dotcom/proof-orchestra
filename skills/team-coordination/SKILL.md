@@ -1,6 +1,6 @@
 ---
 name: Team Coordination
-description: Coordinate independent auditor lanes — isolated profiles and CDP ports, evidence-first launch prompts, dead-session recovery, and fresh-session re-verification. Use when managing a multi-auditor campaign.
+description: Use when launching and collecting the four independent auditor lanes — isolated profiles and CDP ports, evidence-first prompts, dead-session recovery, report checks, fresh-session re-verification, and independence.
 ---
 
 # Team Coordination

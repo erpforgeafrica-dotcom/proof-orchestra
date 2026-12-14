@@ -1,10 +1,6 @@
 ---
-description: Use during a running campaign for factual progress, evidence coverage, blockers, and stale/silent agent tracking. Project monitor never modifies product code.
+description: Use during a running campaign for factual progress, evidence coverage, blockers, and stale or silent agent detection. Reports status from files on disk; never modifies product code or marks cases PASS.
 mode: subagent
-skills:
-  - goal-loop-orchestra
-  - wave-campaign
-  - evidence-chain
 permissions:
   - action: edit
     resource: "*"
@@ -12,6 +8,9 @@ permissions:
   - action: edit
     resource: "audit/**"
     effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
   - action: subagent
     resource: "*"
     effect: deny

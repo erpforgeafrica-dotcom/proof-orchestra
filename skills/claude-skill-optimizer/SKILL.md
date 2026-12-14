@@ -1,14 +1,14 @@
 ---
 name: Claude Skill Optimizer
-description:Use a Claude subagent to review, optimize, and develop OpenCode skills and agents — V2 compliance, description quality, permission collisions, evidence gates, and versioning. Use when building or improving this skill pack.
+description: Use when OpenCode skills and agents need a Claude-reviewed quality pass — V2 frontmatter, description triggers, permission collisions, evidence gates, portability, and versioning. Use during skill-pack development, not during a live audit.
 ---
 
 # Claude Skill Optimizer
 
-OpenCode's configured Claude model (e.g. `openrouter/anthropic/claude-sonnet-5.5`) is well suited to critiquing and refining instruction files. Launch it as a subagent:
+Use the `general` reviewer subagent. A subagent uses its own configured model or inherits the parent session model; a prompt cannot select a model. Check with `opencode models` (or the `models` tool) whether a Claude model is configured, and either configure a dedicated reviewer agent with that model or accept the inherited model. Do not hard-code a provider/model that may be unavailable or out of credits; record any substitution in `CHANGELOG.md`. Launch the review as a subagent:
 
 ```text
-Use the general subagent with model openrouter/anthropic/claude-sonnet-5.5.
+Use the general subagent. State the configured reviewer model in the task text for traceability; do not assume the prompt can change it.
 Task: review skills/ and agents/ in this repo for OpenCode V2 compliance
 (docs: https://opencode.ai/docs/skills, https://opencode.ai/docs/agents),
 weak descriptions that would not auto-advertise, overlapping role prompts,

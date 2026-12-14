@@ -1,6 +1,6 @@
 ---
 name: Wave Campaign
-description: Plan and execute audit waves with briefs, route inventories, reproduction verdicts, and per-wave reports. Use to structure a large full-system audit into tractable, evidence-complete units.
+description: Use when a large live-system audit must be split into tractable waves — briefs, route inventories, case owners, evidence folders, verdict discipline, fix waves, and per-wave closure criteria.
 ---
 
 # Wave Campaign
@@ -13,8 +13,8 @@ audit/proof-campaign/
 │   ├── CAMPAIGN-PLAN.md
 │   ├── MENU-INVENTORY.md
 │   └── WAVE-n-BRIEF.md / WAVE-n-FIX-BRIEF.md
-├── wave-n/{lead,solo,wiz,goldie}/
-├── wave-n-fix/{solo,wiz,goldie}/
+├── wave-n/{solo,wiz,goldie,nova}/
+├── wave-n-fix/{solo,wiz,goldie,nova}/
 ├── fixes/FIX-nn/
 ├── fixtures/
 ├── harness/
@@ -23,7 +23,7 @@ audit/proof-campaign/
 
 ## Brief template
 
-Each `WAVE-n-BRIEF.md` states: objective; route list; actor/role; case IDs; data-prefix; baseline; safety restrictions; evidence folder; exit criteria (all cases PASS or adjudicated, zero silent failures, fresh-verify). For a fix wave, list FIX-nn and the exact cases each auditor must re-run.
+An optional `wave-n/lead/` folder holds orchestrator spot-checks; it is not an independent auditor report and never signs a wave. Each `WAVE-n-BRIEF.md` states: objective; route list; actor/role; case IDs; data-prefix; baseline; safety restrictions; evidence folder; exit criteria (all cases PASS or adjudicated, zero silent failures, fresh-verify). For a fix wave, list FIX-nn and the exact cases each auditor must re-run.
 
 ## Route inventory
 

@@ -1,6 +1,6 @@
 ---
 name: Playwright MCP Proof
-description: Use the Playwright MCP server for browser-first UI proof when direct CDP scripting is unavailable or when accessible/snapshotted interactions are preferred. Covers navigation, snapshots, screenshots, downloads, and console capture.
+description: Use when browser proof should come from Playwright MCP instead of CDP — accessible snapshots, role-based interactions, screenshots, downloads, and console capture for HCI-oriented cases. Keep CDP for bulk sweeps.
 ---
 
 # Playwright MCP Proof
@@ -8,11 +8,19 @@ description: Use the Playwright MCP server for browser-first UI proof when direc
 ## Setup
 
 ```bash
-opencode mcp add playwright --global --url https://mcp.playwright.dev/mcp
+# Single-operator use: official local server (stdio). Node 20+ required.
+opencode mcp add playwright --global -- npx -y @playwright/mcp@latest
 opencode mcp list
 ```
 
-If sign-in is required, use `/mcps` and authenticate interactively. Never inline a token.
+For parallel auditor lanes, do **not** share one server or browser context. Start one server per lane with its own profile and port, then register each by name (`playwright-goldie`, `playwright-nova`):
+
+```bash
+npx -y @playwright/mcp@latest --port 8931 --user-data-dir /path/to/goldie-profile
+opencode mcp add playwright-goldie --url http://127.0.0.1:8931/mcp
+```
+
+Use a different port and profile directory per lane. The `/mcp` path is the HTTP endpoint documented by Playwright MCP. If a remote server requires sign-in, use `/mcps` and authenticate interactively. Never inline a token.
 
 ## Tool usage (names follow the connected server; discover with `search` in Code Mode)
 

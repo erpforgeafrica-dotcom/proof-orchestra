@@ -1,6 +1,6 @@
 ---
 name: UI-Proof Audit
-description: Master methodology for live, browser-first full-system software audits with independent auditors, defect fixes, and unanimous certification. Use when asked to audit, QA, test, or certify a web application end to end.
+description: Use when asked to audit, QA, test, or certify a web application end to end — browser-first evidence, four independent auditors, explicit verdicts, adjudication, lint-gated fixes, cleanup, sweep, and unanimous certification.
 ---
 
 # UI-Proof Audit — Master Playbook
@@ -16,12 +16,12 @@ You are running a live-system audit. Every claim must be backed by a real browse
 5. **Test data** carries `AUDIT_TEST_PREFIX` (default `ZZP-`) and is deleted through the UI. Baseline counts are restored.
 6. **No real side effects:** no SMS/email sends, no payments, no payroll, no deletion/password change of real human accounts.
 7. **DB access is read-only for proof.** Writes only for documented orphan cleanup, tightly scoped and recorded.
-8. **Unanimity gate:** certification requires the orchestrator, chief auditor, and all three non-Lead auditors to sign.
+8. **Unanimity gate:** certification requires the orchestrator, chief auditor, and all four independent auditors to sign (six signatures).
 
 ## Loop
 
 ```
-brief → reproduce (4 lanes) → adjudicate → fix → re-verify (3 lanes) → cleanup → sweep → certify
+brief → reproduce (4 lanes) → adjudicate → fix → re-verify (4 lanes) → cleanup → sweep → certify
 ```
 
 If any step produces a silent failure, reopen the loop. Detailed orchestration: load `goal-loop-orchestra`.
@@ -71,7 +71,7 @@ Split or merge waves to fit the target; keep the reproduction → fix → re-ver
 
 ## Final deliverables
 
-- `audit/proof-campaign/final/FINAL-REPORT.md` with four signatures
+- `audit/proof-campaign/final/FINAL-REPORT.md` with six unanimous signatures (orchestrator, chief, four auditors)
 - `final/cleanup-report.md` with baseline evidence and any DB exceptions
 - `manifest.sha256` hashing every evidence artifact
 - zero-residue test-data scan across all tables

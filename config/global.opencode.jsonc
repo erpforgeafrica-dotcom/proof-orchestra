@@ -1,6 +1,7 @@
 # Copy to ~/.config/opencode/opencode.jsonc and MERGE — do not overwrite unrelated settings.
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["~/proof-orchestra/skills"],
-  "plugins": [{ "package": "~/proof-orchestra/plugins/ui-proof-guard", "options": { "strict": true } }]
+  // Global skills are auto-discovered from ~/.config/opencode/skills after install.
+  // Replace the placeholder with the absolute installed plugin path.
+  "plugins": [{ "package": "<absolute-path-to-proof-orchestra>/plugins/ui-proof-guard", "options": { "strict": true } }]
 }

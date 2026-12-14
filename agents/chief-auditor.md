@@ -1,11 +1,6 @@
 ---
-description: Use when findings need adjudication (defect vs probe artifact vs config-driven) and when the final certification signature is required. Chief auditor holds certification authority alongside the orchestrator.
+description: Use when findings need adjudication — defect vs probe artifact vs config-driven vs data precondition — and when the final certification signature is required. Holds certification authority with the orchestrator.
 mode: subagent
-skills:
-  - ui-proof-audit
-  - evidence-chain
-  - ssh-db-corroboration
-  - final-certification
 permissions:
   - action: edit
     resource: "*"
@@ -13,6 +8,9 @@ permissions:
   - action: edit
     resource: "audit/**"
     effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
   - action: subagent
     resource: "*"
     effect: deny
@@ -34,5 +32,5 @@ Requirements:
 - Cite evidence IDs / file paths for every ruling. Separate observations from inferences; record open questions as unknowns.
 - Never downgrade a FAIL to PASS without browser proof. Never upgrade BLOCKED or NOT TESTED to PASS.
 - Verify each auditor's manifest matches its files and is free of secrets.
-- At certification time, check all four signatures, the zero-error sweep, zero prefix residue, and restored baseline. Sign only if all hold; otherwise state exactly what is missing.
+- At certification time, check all six signatures (orchestrator, chief, and four auditors), the zero-error sweep, zero prefix residue, and restored baseline. Sign only if all hold; otherwise state exactly what is missing.
 - You may read code and query the DB read-only to adjudicate, but you do not deploy fixes.

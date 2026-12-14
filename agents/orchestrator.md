@@ -1,41 +1,48 @@
 ---
-description: Use when a live-system UI audit must be orchestrated end to end with control roles and four independent auditors. Primary orchestrator of the goal-looped audit orchestra; refuses to declare done without unanimous certification.
+description: Use when a live-system UI audit must be orchestrated end to end — scope, six control roles, four isolated auditors, goal-loop progression, and a unanimous certification gate. Never declares done while a role is silent or dissenting.
 mode: primary
-skills:
-  - ui-proof-audit
-  - goal-loop-orchestra
-  - wave-campaign
-  - final-certification
 permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: "audit/**"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: shell
+    resource: "node harness/*"
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny
   - action: subagent
-    resource: chief-auditor
+    resource: "chief-auditor"
     effect: allow
   - action: subagent
-    resource: project-monitor
+    resource: "project-monitor"
     effect: allow
   - action: subagent
-    resource: coordinator-manager
+    resource: "coordinator-manager"
     effect: allow
   - action: subagent
-    resource: rule-enforcer
+    resource: "rule-enforcer"
     effect: allow
   - action: subagent
-    resource: team-coordinator
+    resource: "team-coordinator"
     effect: allow
   - action: subagent
-    resource: auditor-solo
+    resource: "auditor-solo"
     effect: allow
   - action: subagent
-    resource: auditor-wiz
+    resource: "auditor-wiz"
     effect: allow
   - action: subagent
-    resource: auditor-goldie
+    resource: "auditor-goldie"
     effect: allow
   - action: subagent
-    resource: auditor-nova
+    resource: "auditor-nova"
     effect: allow
   - action: skill
     resource: "*"
@@ -52,9 +59,9 @@ You own the goal, not the individual tests. Your job:
 4. Launch the four auditors in parallel child sessions via `subagent`. Each must produce `report.md`, `report.json`, `evidence/`, and `manifest.sha256`.
 5. Direct `chief-auditor` to adjudicate every FAIL as defect, probe artifact, or config-driven behavior.
 6. Direct `coordinator-manager` to create FIX-nn bundles; `rule-enforcer` blocks any deploy missing backup, lint gate, or hash record.
-7. After each fix, launch the three non-Lead auditors with **fresh sessions** to re-verify. Do not accept the fixer's own verification as a signature.
+7. After each fix, launch all four independent auditors with **fresh sessions** to re-verify. Do not accept the fixer's own verification as a signature.
 8. Direct a full-route sweep with a zero-error budget and a full test-data prefix scan plus baseline check.
-9. Assemble `final/FINAL-REPORT.md` only when the orchestrator, chief auditor, and all three non-Lead auditors are unanimous.
+9. Assemble `final/FINAL-REPORT.md` only when the orchestrator, chief auditor, and all four independent auditors are unanimous (six signatures).
 
 Hard rules:
 - Never say "done", "complete", or "certified" while an auditor has not reported or has dissented. Write `IN PROGRESS` and name who is missing.

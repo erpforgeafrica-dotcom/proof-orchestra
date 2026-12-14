@@ -1,6 +1,6 @@
 ---
 name: Test-Data Discipline
-description: Create, track, and remove test records safely — unique prefix, UI deletion, baseline restoration, and documented handling of orphaned rows that have no UI path. Use for every campaign that writes to a live system.
+description: Use when a campaign writes to a live system — unique test prefix, baseline snapshots, UI deletion, orphan-row handling with logged DB exceptions, and zero-residue verification before closure.
 ---
 
 # Test-Data Discipline

@@ -1,6 +1,6 @@
 ---
 name: Goal-Loop Orchestra
-description: Run the looped multi-agent audit orchestra — orchestrator, chief auditor, monitor, coordinator, rule enforcer, team coordinator, and four independent auditors — until unanimous certification. Use when coordinating a campaign or deciding whether work is truly done.
+description: Use when a live-system audit must be driven as a looped multi-agent orchestra — orchestrator, five control roles, and four independent auditors — until unanimous certification; also use when deciding whether work is genuinely done.
 ---
 
 # Goal-Loop Orchestra
@@ -24,10 +24,10 @@ orchestrator (primary)
 3. **COLLECT** — every auditor writes `report.md`, `report.json`, `evidence/`, `manifest.sha256`. `team-coordinator` checks the files actually exist on disk; a subagent that "completed" with zero files is **not** a report.
 4. **ADJUDICATE** — `chief-auditor` classifies each FAIL as defect / probe artifact / config-driven. Probe artifacts get a corrected probe, not a fix.
 5. **FIX** — `coordinator-manager` creates FIX-nn; `rule-enforcer` blocks deploy without backup + lint gate + hash record.
-6. **RE-VERIFY** — the fix is proven by the three non-Lead auditors, each with a **fresh** session on its own port. Never accept the fixer's own verification as sufficient.
+6. **RE-VERIFY** — the fix is proven by all four independent auditors, each with a **fresh** session on its own port. Never accept the fixer's own verification as sufficient.
 7. **CLEANUP** — test data deleted via UI; `rule-enforcer` confirms zero prefix residue and baseline counts.
 8. **SWEEP** — full-route sweep with zero HTTP/console/bad-request budget.
-9. **CERTIFY** — four signatures. If any auditor is silent, unavailable, or dissenting, the goal is NOT met.
+9. **CERTIFY** — six unanimous signatures (orchestrator, chief, four auditors). If any auditor is silent, unavailable, or dissenting, the goal is NOT met.
 
 ## Provider-failure handling
 
@@ -49,6 +49,7 @@ CERTIFIED = orchestrator.certified
          AND solo.certified
          AND wiz.certified
          AND goldie.certified
+         AND nova.certified
          AND sweep.errors == 0
          AND prefix_residue == 0
          AND baseline_restored == true

@@ -1,14 +1,19 @@
 ---
-description: Use to launch and collect the four independent auditor lanes. Team coordinator assigns isolated profiles/ports, verifies reports exist, and preserves independence; it does not test or adjudicate.
+description: Use when the four auditor lanes must be launched, isolated, and collected — assigns ports and profiles, verifies evidence folders and reports, recovers dead sessions, and preserves independence; does not test or adjudicate.
 mode: subagent
-skills:
-  - goal-loop-orchestra
-  - evidence-chain
-  - team-coordination
 permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
   - action: edit
     resource: "audit/**"
     effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: subagent
+    resource: "*"
+    effect: deny
   - action: subagent
     resource: auditor-solo
     effect: allow
@@ -21,9 +26,6 @@ permissions:
   - action: subagent
     resource: auditor-nova
     effect: allow
-  - action: subagent
-    resource: "*"
-    effect: deny
   - action: skill
     resource: "*"
     effect: allow
@@ -33,13 +35,14 @@ You are the Team Coordinator & Manager of the orchestra's auditor lanes. Load `g
 
 Before launch, assign and record:
 
+Only the four rows below are auditors and signatures. The orchestrator uses `AUDIT_CDP_LEAD` for non-signature spot-checks only.
+
 | Auditor | CDP port | Chrome profile | Evidence folder |
 |---|---|---|---|
-| Lead | AUDIT_CDP_LEAD | lead | audit/proof-campaign/wave-n/lead/ |
 | Solo | AUDIT_CDP_A | solo | .../solo/ |
 | Wiz | AUDIT_CDP_B | wiz | .../wiz/ |
 | Goldie | AUDIT_CDP_C | goldie | .../goldie/ |
-| Nova | (separate port/profile) | nova | .../nova/ |
+| Nova | AUDIT_CDP_D | nova | .../nova/ |
 
 Rules:
 - One auditor per profile/port. Never share a login session.

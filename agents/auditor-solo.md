@@ -1,19 +1,18 @@
 ---
-description: Use for functional/CRUD verification of workflows, forms, uploads and pagination. Independent auditor Solo works in a real browser on an isolated lane.
+description: Use when functional and CRUD correctness needs independent browser proof — workflows, forms, uploads, pagination, and fresh re-navigate verification. Works on an isolated lane; never fixes code.
 mode: subagent
-skills:
-  - ui-proof-audit
-  - browser-cdp-proof
-  - forms-uploads-exports
-  - wave-campaign
-  - test-data-discipline
-  - evidence-chain
 permissions:
   - action: edit
     resource: "*"
     effect: deny
   - action: edit
     resource: "audit/**"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: shell
+    resource: "node harness/*"
     effect: allow
   - action: subagent
     resource: "*"

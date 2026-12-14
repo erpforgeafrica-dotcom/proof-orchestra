@@ -2,6 +2,23 @@
 
 All notable changes to **ProofOrchestra** are documented here.
 
+## 1.1.1 — 2026-12-14
+
+Professional definition review against the current OpenCode V2 skills/agents docs.
+
+- All 27 frontmatter descriptions rewritten as third-person, trigger-first (`Use when ...`) summaries with explicit scope; fixed three invalid YAML mappings (`description:Use` with no separating space).
+- Corrected post-Nova inconsistencies: four independent auditors for reproduction, fix re-verification, and the six-signature unanimity gate (orchestrator + chief + four auditors).
+- Added a broad `edit: * deny` rule before `audit/**` exceptions for coordinator-manager and team-coordinator; they can no longer modify product code.
+- Replaced the unverified Playwright MCP URL with the official local stdio package and documented lane isolation; added `AUDIT_CDP_D` for Nova.
+- Claude review lane is now resolved from `opencode models` instead of a hard-coded, unfunded model ID.
+- `verify-install.js` now enforces YAML spacing, trigger phrases, permission breadth, signature/lane consistency, forbidden setup URLs, and optionally that an installed copy is current and not nested (`PROOF_INSTALL_ROOT`).
+- Fixed installer idempotency: all three installers now replace each managed skill directory instead of nesting `<id>/<id>` on repeat runs.
+- Corrected README section numbering, PowerShell verification command, and plugin path resolution.
+- Hardened permissions: broad `edit`/`subagent` denies now precede exceptions, every agent has a broad `shell` rule, orchestrator cannot edit product code, and coordinator-manager cannot deploy without approval.
+- Removed non-standard `skills:` agent frontmatter keys and the deploy skill from Wiz; deduplicated Nova lanes and clarified the orchestrator spot-check lane.
+- Playwright MCP setup now documents one isolated server per auditor lane; Goldie and Nova name their lane servers.
+- Clarified that prompt text cannot select a subagent model; the Claude review lane now states this explicitly.
+
 ## 1.1.0 — 2026-12-14
 
 Added **Mission Control**, a unique local UI for the campaign state: Certification Door (unanimity seal), live role graph, wave verdict heatmap, Proof Wall (in-browser SHA-256 re-verification of evidence against manifests), security-proof panel, FIX timeline, and cleanup/baseline view.

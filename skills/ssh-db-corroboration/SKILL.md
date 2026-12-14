@@ -1,6 +1,6 @@
 ---
 name: SSH DB Corroboration
-description: Use read-only database queries over SSH to corroborate UI observations, seed data preconditions, and prove zero-residue cleanup. Never treat DB state as a substitute for browser proof.
+description: Use when read-only database queries over SSH are needed to corroborate UI observations, prove data preconditions, find prefixed orphans, or verify zero-residue cleanup. Never use DB state as a substitute for browser proof.
 ---
 
 # SSH DB Corroboration

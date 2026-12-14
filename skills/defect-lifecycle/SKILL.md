@@ -1,6 +1,6 @@
 ---
 name: Defect Lifecycle
-description: Manage a found defect from reproduction to staged, backed-up, lint-gated deployment, independent re-verification, and rollback readiness. Use for every FIX-nn in a live-system campaign.
+description: Use when a reproduced FAIL becomes a FIX-nn — staged backup, lint-gated deploy with strictly increasing stamps, independent fresh-session re-verification, and rollback readiness. Use for live-system campaigns, not for adjudicated non-defects.
 ---
 
 # Defect Lifecycle
@@ -45,8 +45,8 @@ echo "DEPLOYED_OK $TS"
 4. **Stage + backup + lint** — never deploy without all three.
 5. **Deploy live** with a stamp; record hashes.
 6. **Verify live in a browser** by the fixer.
-7. **Independent re-verify** by three fresh auditors.
-8. **Close** only when all four agree. If verification fails: rollback from `backup/` and reopen.
+7. **Independent re-verify** by all four auditors, each in a fresh session.
+8. **Close** only when the orchestrator, chief auditor, and all four auditors agree. If verification fails: rollback from `backup/` and reopen.
 
 ## Fix types that are NOT defects
 

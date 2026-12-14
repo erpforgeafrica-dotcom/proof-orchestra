@@ -1,11 +1,11 @@
 ---
 name: Browser CDP Proof
-description: Drive a real Chromium instance over CDP for browser-based UI proof — navigation, form filling, screenshots, network/error capture, and sweep-style error budgets. Use for all UI verification and reproduction cases.
+description: Use when browser proof must be collected through the bundled dependency-free CDP harness — navigation, real UI actions, screenshots, network/error capture, fresh re-verification, and zero-error route sweeps. Prefer Playwright MCP for accessibility-oriented cases.
 ---
 
 # Browser CDP Proof
 
-Use the bundled `harness/cdp.js` (Node ≥ 22, no dependencies) or an equivalent CDP client. Each auditor owns one port: Lead `AUDIT_CDP_LEAD`, auditors `AUDIT_CDP_A/B/C`. Use a dedicated Chrome profile per lane so sessions and cookies never collide.
+Use the bundled `harness/cdp.js` (Node ≥ 22, no dependencies) or an equivalent CDP client. The four auditors own ports `AUDIT_CDP_A/B/C/D`. `AUDIT_CDP_LEAD` is reserved for orchestrator spot-checks and is never an auditor signature. Use a dedicated Chrome profile per lane so sessions and cookies never collide.
 
 ## Core API
 

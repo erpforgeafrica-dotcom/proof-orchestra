@@ -1,6 +1,6 @@
 ---
 name: Forms Uploads Exports
-description:Verify forms, file uploads, and export buttons end to end — validation, image-vs-document rules, edit previews, delete file cleanup, and byte-level export checks. Use for CRUD and data-integrity cases.
+description: Use when verifying forms, uploads, and exports end to end — validation, image-vs-document rules, edit previews, delete cleanup, filtered-content export checks, and SHA-256 byte checks. Use for CRUD and data-integrity cases.
 ---
 
 # Forms, Uploads & Exports

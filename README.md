@@ -106,7 +106,9 @@ This writes `.opencode/skills/` and `.opencode/agents/` inside that project. Pro
 ### 2.4 Verify
 
 ```bash
-node scripts/verify-install.js          # checks file tree + frontmatter
+node scripts/verify-install.js          # strict frontmatter, triggers, role boundaries, consistency
+# PowerShell: $env:PROOF_INSTALL_ROOT = "$HOME\.config\opencode"
+PROOF_INSTALL_ROOT=~/.config/opencode node scripts/verify-install.js  # installed copy current, not nested
 opencode mcp list                        # MCP servers connected
 ```
 
@@ -120,7 +122,9 @@ Then in OpenCode: **`/reload`** (config changes apply live; a restart is not req
 
 ```bash
 # Browser automation with the official Playwright MCP
-opencode mcp add playwright --global --url https://mcp.playwright.dev/mcp
+opencode mcp add playwright --global -- npx -y @playwright/mcp@latest
+# Global server = single-operator use only. For parallel auditors, start one server
+# per lane with --port/--user-data-dir and register playwright-goldie / playwright-nova.
 
 # Reverse-engineering / shipped-software investigation
 opencode mcp add craft-anything --global --url <your-craft-anything-endpoint>
@@ -143,11 +147,11 @@ If `mcp list` reports a server needs sign-in, run `/mcps`, select it, and authen
 
 ### 3.3 Included plugin
 
-`plugins/ui-proof-guard/` is a local OpenCode plugin (valid V2 `@opencode/plugin` API) that registers the `/ui-proof-check` command and a durable "loaded" marker. Load it by adding to `opencode.json(c)`:
+`plugins/ui-proof-guard/` is a local OpenCode plugin (valid V2 `@opencode/plugin` API) that registers the `/ui-proof-check` command and a durable "loaded" marker. Load it by adding to `opencode.json(c)`. Relative paths resolve from the **config file**, so a global config needs an absolute path (or copy the plugin to `~/.config/opencode/plugins/ui-proof-guard`):
 
 ```jsonc
 {
-  "plugins": [{ "package": "./plugins/ui-proof-guard", "options": { "strict": true } }]
+  "plugins": [{ "package": "/absolute/path/to/proof-orchestra/plugins/ui-proof-guard", "options": { "strict": true } }]
 }
 ```
 
@@ -160,7 +164,7 @@ Once installed, talk to the orchestrator:
 ```text
 Use the orchestrator agent. Audit https://example.com live with the ui-proof-audit skill.
 Wave 1: exam + marksheet. Launch all four auditors on separate CDP ports.
-Do not report done until chief-auditor has four unanimous signatures.
+Do not report done until all six signatures (orchestrator, chief, four auditors) are unanimous.
 ```
 
 Or load a skill directly: `@ui-proof-audit`, `@goal-loop-orchestra`, `@browser-cdp-proof`, `@final-certification`.
@@ -190,7 +194,7 @@ Probe /role/edit/1 as a plain admin on CDP port 9224. Screenshot the result.
 | `role-matrix-security` | Role ladder, direct-URL denial, CSRF, sessions, injection |
 | `mobile-usability-hci` | Mobile viewport, HCI heuristics, accessibility, error surfaces |
 | `forms-uploads-exports` | File uploads, validation, export byte-checks |
-| `final-certification` | Four-signature certification protocol |
+| `final-certification` | Six-signature certification protocol |
 | `rule-enforcer` | Veto rules for safety, evidence, prefix, baseline, and deploys |
 | `team-coordination` | Isolated lanes, evidence-first launch prompts, dead-session recovery |
 | `ui-ux-craft` | Design a distinctive, accessible, secure interface with a uniqueness checklist |
@@ -198,7 +202,7 @@ Probe /role/edit/1 as a plain admin on CDP port 9224. Screenshot the result.
 
 ---
 
-## 1b. Mission Control UI (new in 1.1.0)
+## 5b. Mission Control UI (new in 1.1.0)
 
 A zero-dependency local dashboard that visualises the live campaign state — the **Certification Door** (a seal that opens only when every signature and proof gate passes), orchestra role graph, wave verdict heatmap, **Proof Wall** (browser-side SHA-256 re-verification of every evidence card against its manifest), security-proof panel, FIX timeline, and cleanup/baseline view.
 
@@ -217,10 +221,10 @@ Fully documented (including the threat model and the security tests actually run
 2. **Reproduce** → each auditor independently records PASS / FAIL / BLOCKED / NOT TESTED with browser evidence.
 3. **Adjudicate** → chief auditor rules defect vs probe artifact vs config-driven behavior.
 4. **Fix** → FIX-nn, staged, backed up, lint-gated, rollback on failure.
-5. **Re-verify** → the fix is proven independently by all three non-Lead auditors, each with a fresh session.
+5. **Re-verify** → the fix is proven independently by all four auditors, each with a fresh session.
 6. **Cleanup** → all prefixed test data deleted via UI; baseline restored; orphan rows documented.
 7. **Sweep** → full route sweep with zero error budget.
-8. **Certify** → only when orchestrator + chief + three auditors are unanimous. Any silent failure reopens the loop.
+8. **Certify** → only when orchestrator + chief + four auditors are unanimous. Any silent failure reopens the loop.
 
 ---
 
@@ -244,7 +248,8 @@ AUDIT_SSH_HOST=...          AUDIT_SSH_PORT=22       AUDIT_SSH_USER=...
 AUDIT_SSH_KEY=/path/to/key  AUDIT_DB=...            AUDIT_DB_CNF=/path/to/my.cnf
 AUDIT_LOGIN_FILE=/path/to/role2.json
 AUDIT_TEST_PREFIX=ZZP-
-AUDIT_CDP_LEAD=9222 AUDIT_CDP_A=9223 AUDIT_CDP_B=9224 AUDIT_CDP_C=9225
+AUDIT_CDP_A=9223 AUDIT_CDP_B=9224 AUDIT_CDP_C=9225 AUDIT_CDP_D=9226
+# Optional orchestrator spot-check lane (not an auditor signature): AUDIT_CDP_LEAD=9222
 ```
 
 See `config/env.example` for the complete template.
@@ -253,7 +258,7 @@ See `config/env.example` for the complete template.
 
 ## 9. Updating with Claude
 
-The `claude-skill-optimizer` skill drives a Claude subagent (`openrouter/anthropic/claude-sonnet-5.5`) through: read → critique → patch → verify → version bump. Run:
+The `claude-skill-optimizer` skill drives a Claude reviewer lane through: read → critique → patch → verify → version bump. Run:
 
 ```text
 Use the claude-skill-optimizer skill. Review skills/ and agents/ for V2 compliance,

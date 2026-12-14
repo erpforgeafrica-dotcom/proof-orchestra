@@ -1,6 +1,6 @@
 ---
 name: Rule Enforcer
-description: Enforce the audit campaign's safety rails, evidence contract, test-data prefix, baseline, and lint-gated deploy rules. Use before any deploy, any certification, and whenever a finding is claimed.
+description: Use before any deploy or certification, and whenever a finding is claimed — enforce safety rails, evidence contracts, test-data prefix, restored baseline, lint gates, and veto rules that block unsafe or unverifiable actions.
 ---
 
 # Rule Enforcer

@@ -1,18 +1,19 @@
 ---
-description: Use when wave briefs, route inventory, FIX-nn bundles, or the test-data lifecycle must be prepared. Coordinator and manager owns campaign artifacts but does not test or adjudicate.
+description: Use when wave briefs, route inventories, FIX-nn bundles, or the test-data lifecycle must be prepared. Owns campaign artifacts and the fix ledger; does not test, adjudicate, or deploy without rule-enforcer approval.
 mode: subagent
-skills:
-  - wave-campaign
-  - defect-lifecycle
-  - test-data-discipline
-  - ui-proof-audit
 permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
   - action: edit
     resource: "audit/**"
     effect: allow
   - action: edit
     resource: "fixes/**"
     effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
   - action: subagent
     resource: "*"
     effect: deny

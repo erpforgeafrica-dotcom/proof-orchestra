@@ -13,7 +13,14 @@ else
 fi
 
 mkdir -p "$DEST/skills" "$DEST/agents"
-cp -R "$ROOT"/skills/* "$DEST/skills/"
+# Replace each managed skill directory. `cp -R src dest/` nests dest/<id>/<id>
+# when the target already exists, which silently leaves stale definitions loaded.
+for src in "$ROOT"/skills/*; do
+  id="$(basename "$src")"
+  target="$DEST/skills/$id"
+  rm -rf "$target"
+  cp -R "$src" "$target"
+done
 cp "$ROOT"/agents/*.md "$DEST/agents/"
 echo "Installed ($MODE) into $DEST"
 echo "Run /reload in OpenCode."

@@ -1,6 +1,6 @@
 ---
 name: UI UX Craft
-description: Design a distinctive, accessible, secure interface — visual identity, information architecture, interaction states, mobile behaviour, and a uniqueness checklist. Use when building or redesigning any user-facing UI, dashboard, or tool surface.
+description: Use when building or redesigning a user-facing UI, dashboard, or tool surface — distinctive identity, information architecture, all five interaction states, accessibility, mobile behavior, security by design, and a uniqueness checklist.
 ---
 
 # UI/UX Craft

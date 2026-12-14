@@ -1,6 +1,6 @@
 ---
 name: Mobile Usability HCI
-description: Run HCI and usability evaluation of the live UI — mobile viewport overflow, visual hierarchy, error clarity, affordances, accessibility snapshots, and task-flow friction. Use for the auditor-nova lane and any mobile/usability case.
+description: Use when evaluating live UI usability and HCI — 390×844 overflow proof, visual hierarchy, affordances, error clarity, accessibility snapshots, and task-flow friction. Use for auditor-nova and any mobile or usability case.
 ---
 
 # Mobile Usability & HCI

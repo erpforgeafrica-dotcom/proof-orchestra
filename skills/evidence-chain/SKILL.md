@@ -1,6 +1,6 @@
 ---
 name: Evidence Chain
-description: Build tamper-evident proof packages — categorized browser evidence, SHA-256 manifests, case reports, and signed summaries. Use whenever an audit or test run must be defensible to a third party.
+description: Use when an audit or test run must be defensible to a third party — per-auditor folders, case reports, categorized browser evidence, SHA-256 manifests, secret scrubbing, and byte-checked exports with explicit verdict semantics.
 ---
 
 # Evidence Chain
