@@ -14,6 +14,7 @@ lf_my.cnf
 # evidence produced by real audits
 **/evidence/
 **/proof-campaign/
+dashboard/self-test-shots/
 **/*.log
 **/node_modules/
 **/.DS_Store

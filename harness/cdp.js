@@ -115,4 +115,8 @@ function watchErrors(cdp) {
 
 const text = (cdp, max = 4000) => evalIn(cdp, `document.body ? document.body.innerText.slice(0, ${max}) : ''`);
 
-module.exports = { CDP, PORT, BASE_URL, attach, evalIn, waitReady, navigate, go, shot, setFile, watchErrors, text, sleep };
+async function setViewport(cdp, width, height, dpr = 1, mobile = false) {
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile });
+}
+
+module.exports = { CDP, PORT, BASE_URL, attach, evalIn, waitReady, navigate, go, shot, setFile, watchErrors, text, setViewport, sleep };

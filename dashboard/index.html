@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>ProofOrchestra — Mission Control</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <h1>ProofOrchestra</h1>
+        <p class="tagline">Browser proof or it didn&rsquo;t happen.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="stamp" role="status" aria-live="polite">
+        <span class="dot" id="live-dot" aria-hidden="true"></span>
+        <span id="refreshed">connecting…</span>
+      </div>
+      <button id="reverify" class="btn btn-primary" type="button">Re-verify proof</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- SIGNATURE ELEMENT: the Certification Door / Unanimity Seal -->
+    <section class="panel door" aria-labelledby="door-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The gate</p>
+          <h2 id="door-title">Certification Door</h2>
+          <p class="lede">It opens only when every signature and every proof gate is satisfied. Nothing here can be clicked into green.</p>
+        </div>
+        <span id="door-state" class="pill pill-muted">checking…</span>
+      </div>
+      <div class="door-body">
+        <div class="seal-wrap">
+          <div id="seal" class="seal" role="img" aria-label="Unanimity seal: not yet open">
+            <div class="seal-ring"></div>
+            <div class="seal-core"><span id="seal-glyph">&#x26D4;</span><small id="seal-caption">LOCKED</small></div>
+          </div>
+          <p class="seal-note" id="seal-note">Four auditors. One verdict. No shortcuts.</p>
+        </div>
+        <div class="door-detail">
+          <div id="signatures" class="signatures" aria-label="Signature status"></div>
+          <ul id="gate-list" class="gate-list" aria-label="Certification gates"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="orch-title">
+      <div class="section-head">
+        <div><p class="eyebrow">The orchestra</p><h2 id="orch-title">Live Role Graph</h2></div>
+        <p class="hint">Signed roles glow; active lanes pulse; missing roles stay dim.</p>
+      </div>
+      <div id="graph" class="graph" role="img" aria-label="Orchestra role graph"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="waves-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Coverage</p><h2 id="waves-title">Wave Verdict Heatmap</h2></div>
+        <p class="hint">Counts from each auditor&rsquo;s report.json. Blank means no report on disk.</p>
+      </div>
+      <div class="table-wrap"><table id="heatmap"><caption class="sr-only">Verdict counts by wave and auditor</caption></table></div>
+    </section>
+
+    <!-- SIGNATURE ELEMENT: the Proof Wall -->
+    <section class="panel" aria-labelledby="wall-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Evidence integrity</p>
+          <h2 id="wall-title">Proof Wall</h2>
+          <p class="lede">Every card is re-hashed in your browser against the campaign manifest. A changed byte breaks the chain visibly.</p>
+        </div>
+        <div class="wall-tools" role="group" aria-label="Filter evidence">
+          <button class="chip active" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="verified">Verified</button>
+          <button class="chip" type="button" data-filter="broken">Broken</button>
+          <button class="chip" type="button" data-filter="secret">Scrub hit</button>
+          <span id="chain-counter" class="pill pill-muted">0 / 0 verified</span>
+        </div>
+      </div>
+      <div id="wall" class="wall" aria-live="polite"></div>
+      <p class="footnote">Hashes use Web Crypto SHA-256. No evidence file is modified, uploaded, or sent anywhere.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="sec-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Security proof</p><h2 id="sec-title">Adversarial Coverage</h2></div>
+        <p class="hint">PASS/FAIL counted from auditor case reports.</p>
+      </div>
+      <div id="security" class="metrics"></div>
+    </section>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="fix-title">
+        <div class="section-head"><div><p class="eyebrow">Change ledger</p><h2 id="fix-title">FIX Timeline</h2></div></div>
+        <ol id="fixes" class="timeline"></ol>
+      </section>
+      <section class="panel" aria-labelledby="clean-title">
+        <div class="section-head"><div><p class="eyebrow">Aftermath</p><h2 id="clean-title">Cleanup &amp; Baseline</h2></div></div>
+        <div id="cleanup" class="cleanup"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>ProofOrchestra · Mission Control</span>
+    <span>read-only · loopback only · CSP locked · no external requests</span>
+  </footer>
+</body>
+</html>

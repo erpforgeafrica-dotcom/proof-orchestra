@@ -2,6 +2,15 @@
 
 All notable changes to **ProofOrchestra** are documented here.
 
+## 1.1.0 — 2026-12-14
+
+Added **Mission Control**, a unique local UI for the campaign state: Certification Door (unanimity seal), live role graph, wave verdict heatmap, Proof Wall (in-browser SHA-256 re-verification of evidence against manifests), security-proof panel, FIX timeline, and cleanup/baseline view.
+
+- New skill `ui-ux-craft` and a design pass grounded in `mobile-usability-hci`.
+- Zero dependencies, loopback-only bind, strict CSP, GET-only read surface, optional token gate, no external requests.
+- Path-traversal guard verified (403), browser self-test verified: 80/80 hashes, zero console errors, mobile 390×844 with zero horizontal overflow.
+- Server state build optimised from 4.8s to 0.4s by targeted manifest discovery.
+
 ## 1.0.0 — 2026-12-14
 
 Initial public release (branded as ProofOrchestra — "Browser proof or it didn't happen"). Distills a completed live full-system UI audit (170 routes, 16 fixes, four unanimous signatures, zero residue) into a reusable OpenCode V2 package.

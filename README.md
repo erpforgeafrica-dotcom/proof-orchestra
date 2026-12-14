@@ -193,7 +193,21 @@ Probe /role/edit/1 as a plain admin on CDP port 9224. Screenshot the result.
 | `final-certification` | Four-signature certification protocol |
 | `rule-enforcer` | Veto rules for safety, evidence, prefix, baseline, and deploys |
 | `team-coordination` | Isolated lanes, evidence-first launch prompts, dead-session recovery |
+| `ui-ux-craft` | Design a distinctive, accessible, secure interface with a uniqueness checklist |
 | `claude-skill-optimizer` | Use Claude to review, optimize, and develop skills |
+
+---
+
+## 1b. Mission Control UI (new in 1.1.0)
+
+A zero-dependency local dashboard that visualises the live campaign state — the **Certification Door** (a seal that opens only when every signature and proof gate passes), orchestra role graph, wave verdict heatmap, **Proof Wall** (browser-side SHA-256 re-verification of every evidence card against its manifest), security-proof panel, FIX timeline, and cleanup/baseline view.
+
+```bash
+PROOF_ROOT=/path/to/audit/proof-campaign node dashboard/server.js
+# open http://127.0.0.1:8787
+```
+
+Fully documented (including the threat model and the security tests actually run) in `dashboard/README.md`. Loopback-only, CSP-locked, read-only, no CDN, optional env token gate. Self-test with `node dashboard/verify-dashboard.js`.
 
 ---
 
