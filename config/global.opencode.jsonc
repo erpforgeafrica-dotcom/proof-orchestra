@@ -1,0 +1,6 @@
+# Copy to ~/.config/opencode/opencode.jsonc and MERGE — do not overwrite unrelated settings.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["~/opencode-ui-proof-audit/skills"],
+  "plugins": [{ "package": "~/opencode-ui-proof-audit/plugins/ui-proof-guard", "options": { "strict": true } }]
+}

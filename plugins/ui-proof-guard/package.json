@@ -1,0 +1,13 @@
+{
+  "name": "opencode-ui-proof-guard",
+  "version": "1.0.0",
+  "description": "Registers the /ui-proof-check command and a durable load marker for UI-proof audit campaigns",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": ["src"],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}

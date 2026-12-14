@@ -1,0 +1,24 @@
+# secrets & local state
+.env
+*.key
+*.pem
+*.pfx
+*.json.login
+*-login.json
+oc-admin.json
+lf_my.cnf
+*.cnf
+**/credentials/**
+**/login-*.json
+
+# evidence produced by real audits
+**/evidence/
+**/proof-campaign/
+**/*.log
+**/node_modules/
+**/.DS_Store
+**/Thumbs.db
+
+# local overrides
+*.local.jsonc
+*.local.json

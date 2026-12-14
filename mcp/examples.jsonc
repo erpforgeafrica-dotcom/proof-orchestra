@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "//": "Examples only. Install with `opencode mcp add <name> --global --url <url>` so unrelated config is preserved.",
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "remote",
+        "url": "https://mcp.playwright.dev/mcp"
+      },
+      "craft-anything": {
+        "type": "remote",
+        "url": "https://mcp.craft-anything.example/mcp",
+        "//": "Replace with your endpoint; authenticate interactively via /mcps, never with an inline token."
+      },
+      "audit-db-local": {
+        "type": "local",
+        "command": ["node", "/absolute/path/to/harness/mcp-db-bridge.js"],
+        "environment": {
+          "AUDIT_SSH_KEY": "{env:AUDIT_SSH_KEY}"
+        }
+      }
+    }
+  }
+}
