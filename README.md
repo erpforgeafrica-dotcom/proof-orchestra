@@ -1,6 +1,16 @@
-# OpenCode UI-Proof Audit Orchestra
+# ProofOrchestra
 
-A production-tested, browser-first software testing system for OpenCode. It packages the methodology used to audit a live 170-route enterprise web application to unanimous certification: **one looped orchestra, six control roles, four independent auditors**, all producing UI evidence — not backend claims.
+```
+ ____  ____   __   __  ____   ___   __  ___ ___   ____   ___ _____ ____
+|  _ \|  _ \  \ \ / / |  _ \ / _ \ / / |_ _/ _ \ |  _ \ / _ \_   _|  _ \
+| |_) | |_) |  \ V /  | |_) | | | | /   | | | | || |_) | | | || | | |_) |
+|  __/|  __/    | |   |  __/| |_| |/    | | |_| ||  __/| |_| || | |  _ <
+|_|   |_|       |_|   |_|    \___/|    |___\___/ |_|    \___/ |_| |_| \_\
+```
+
+**Browser proof or it didn't happen.**
+
+ProofOrchestra is a production-tested, browser-first software testing system for OpenCode. It packages the methodology used to audit a live 170-route enterprise web application to unanimous certification: **one looped orchestra, six control roles, four independent auditors**, all producing UI evidence — not backend claims.
 
 - ✅ Browser proof for every claim (Chromium via CDP or Playwright MCP)
 - ✅ Reproduce → FIX → independently re-verify → certify loop
@@ -56,8 +66,8 @@ A production-tested, browser-first software testing system for OpenCode. It pack
 ### 2.1 Clone
 
 ```bash
-git clone https://github.com/erpforgeafrica-dotcom/opencode-ui-proof-audit.git
-cd opencode-ui-proof-audit
+git clone https://github.com/erpforgeafrica-dotcom/proof-orchestra.git
+cd proof-orchestra
 ```
 
 ### 2.2 Global install (all OpenCode projects)

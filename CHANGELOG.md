@@ -1,8 +1,10 @@
 # Changelog
 
+All notable changes to **ProofOrchestra** are documented here.
+
 ## 1.0.0 — 2026-12-14
 
-Initial public release. Distills a completed live full-system UI audit (170 routes, 16 fixes, four unanimous signatures, zero residue) into a reusable OpenCode V2 package.
+Initial public release (branded as ProofOrchestra — "Browser proof or it didn't happen"). Distills a completed live full-system UI audit (170 routes, 16 fixes, four unanimous signatures, zero residue) into a reusable OpenCode V2 package.
 
 - **16 skills** — master playbook, looped orchestra, browser CDP/Playwright proof, DB corroboration, data discipline, evidence chain, defect lifecycle, wave campaign, role/security, mobile HCI, forms/uploads/exports, certification, rule enforcement, team coordination, Claude optimizer.
 - **10 agents** — orchestrator, chief auditor, project monitor, coordinator-manager, rule enforcer, team coordinator, and four independent auditors (Solo functional, Wiz adversarial, Goldie evidence, Nova HCI).
